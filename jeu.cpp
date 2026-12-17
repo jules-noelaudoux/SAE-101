@@ -37,12 +37,13 @@ map<string, char> chargerConfigYAML (const string & nomFichier,
 
 void initParams (parametres & params, const string & nomFichierConfig) {
     map<string, char> cfg = chargerConfigYAML(nomFichierConfig, kConfigDefaut);
-    params.toucheHaut     = cfg["toucheHaut"];
-    params.toucheBas      = cfg["toucheBas"];
-    params.toucheGauche   = cfg["toucheGauche"];
-    params.toucheDroite   = cfg["toucheDroite"];
-    params.symboleJoueur  = cfg["symboleJoueur"];
-    params.symboleDrapeau = cfg["symboleDrapeau"];
+    params.toucheHaut        = cfg["toucheHaut"];
+    params.toucheBas         = cfg["toucheBas"];
+    params.toucheGauche      = cfg["toucheGauche"];
+    params.toucheDroite      = cfg["toucheDroite"];
+    params.symboleJoueur     = cfg["symboleJoueur"];
+    params.symboleDrapeau    = cfg["symboleDrapeau"];
+    params.symboleBrouillard = cfg["symboleBrouillard"];
 }
 
 void initmat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
@@ -82,6 +83,18 @@ void moveToken(matrice2D & mat, char deplacement, position & pos, unsigned short
         mat[pos.ordonnee][pos.abscisse] = params.symboleJoueur;
         ++nbCoup;
     }
+}
+
+bool estNuit (unsigned short nbCoups) {
+    if (kDureeCycleJourNuit == 0) return false;
+    return ((nbCoups / kDureeCycleJourNuit) % 2) == 1;
+}
+
+unsigned calculerRayonVisibilite (unsigned short nbCoups) {
+    if (estNuit(nbCoups)) {
+        return kRayonVisibiliteNuit;
+    }
+    return kRayonVisibiliteJour;
 }
 
 

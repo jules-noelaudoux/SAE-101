@@ -11,12 +11,22 @@
 using namespace std;
 
 void ppal (matrice2D & mat, position & joueur, position & drapeau,
-           const parametres & params, const string & nomNiveau) {
+           const parametres & params, const string & nomNiveau,
+           bool fogActif = true) {
     unsigned short nbCoups (0);
 
     clearScreen();
     while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
-        showmatrice2D(mat, params);
+        bool nuit = estNuit(nbCoups);
+        unsigned rayon = calculerRayonVisibilite(nbCoups);
+
+        afficherHUD(nbCoups, nuit, rayon, fogActif, params);
+        if (fogActif) {
+            showmatrice2DBrouillard(mat, joueur, rayon, params);
+        } else {
+            showmatrice2D(mat, params);
+        }
+
         char deplacement = getch();
         if (deplacement == '\0') break;
 
@@ -46,6 +56,7 @@ void ppal (matrice2D & mat, position & joueur, position & drapeau,
 int main () {
     parametres params;
     initParams(params, kFichierConfig);
+    bool fogActif = true;
 
     int choix = -1;
     while (choix != 0) {
@@ -53,6 +64,7 @@ int main () {
         cout << "1. Labyrinthe aleatoire" << endl;
         cout << "2. Charger un niveau YAML" << endl;
         cout << "3. Afficher le Top 10" << endl;
+        cout << "4. Brouillard de guerre : " << (fogActif ? "[ACTIVE]" : "[DESACTIVE]") << endl;
         cout << "0. Quitter" << endl;
         cout << "Votre choix : ";
 
@@ -73,7 +85,7 @@ int main () {
             genererLabyrinthe(grille, nbLignes, nbColonnes, joueur, drapeau);
 
             string nomNiveau = "Aleatoire " + to_string(grille.size()) + "x" + to_string(grille[0].size());
-            ppal(grille, joueur, drapeau, params, nomNiveau);
+            ppal(grille, joueur, drapeau, params, nomNiveau, fogActif);
         } else if (choix == 2) {
             string nomFichier;
             cout << "Nom du fichier YAML (ex: niveau1.yaml) : ";
@@ -83,12 +95,15 @@ int main () {
             position joueur;
             position drapeau;
             if (initJeuFichier(nomFichier, grille, joueur, drapeau, params)) {
-                ppal(grille, joueur, drapeau, params, nomFichier);
+                ppal(grille, joueur, drapeau, params, nomFichier, fogActif);
             }
         } else if (choix == 3) {
             vector<score> listeScores = chargerScores(kFichierScores);
             afficherTop10(listeScores);
             cout << endl;
+        } else if (choix == 4) {
+            fogActif = !fogActif;
+            cout << "Brouillard de guerre " << (fogActif ? "active." : "desactive.") << endl << endl;
         }
     }
 
