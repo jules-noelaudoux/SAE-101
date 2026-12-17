@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>assets/angry.mp3</file>
+        <file>assets/dodge.mp3</file>
+        <file>assets/explosion.mp3</file>
+        <file>assets/punch.mp3</file>
+        <file>assets/teleport.mp3</file>
+    </qresource>
+</RCC>

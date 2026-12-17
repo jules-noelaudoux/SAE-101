@@ -7,6 +7,7 @@
 #include "labyrinthe.h"
 #include "scores.h"
 #include "type.h"
+#include "audio.h"
 
 using namespace std;
 
@@ -27,6 +28,8 @@ void ppal (matrice2D & mat, position & joueur, position & drapeau,
 
     showmatrice2D(mat, params);
     if (joueur.abscisse == drapeau.abscisse && joueur.ordonnee == drapeau.ordonnee) {
+        playSound(":/assets/angry.mp3");
+
         cout << "Vous avez gagne en " << nbCoups << " coups." << endl;
 
         string pseudo;
@@ -46,6 +49,9 @@ void ppal (matrice2D & mat, position & joueur, position & drapeau,
 int main () {
     parametres params;
     initParams(params, kFichierConfig);
+    initAudio();
+
+    playMusic("assets/menu.mp3"); // Démarre la musique du menu en boucle
 
     int choix = -1;
     while (choix != 0) {
@@ -73,7 +79,11 @@ int main () {
             genererLabyrinthe(grille, nbLignes, nbColonnes, joueur, drapeau);
 
             string nomNiveau = "Aleatoire " + to_string(grille.size()) + "x" + to_string(grille[0].size());
+
+            stopMusic(); // Coupe la musique du menu pendant la partie
             ppal(grille, joueur, drapeau, params, nomNiveau);
+            playMusic("assets/menu.mp3"); // Relance la musique au retour dans le menu
+
         } else if (choix == 2) {
             string nomFichier;
             cout << "Nom du fichier YAML (ex: niveau1.yaml) : ";
@@ -83,7 +93,9 @@ int main () {
             position joueur;
             position drapeau;
             if (initJeuFichier(nomFichier, grille, joueur, drapeau, params)) {
+                stopMusic();
                 ppal(grille, joueur, drapeau, params, nomFichier);
+                playMusic("assets/menu.mp3");
             }
         } else if (choix == 3) {
             vector<score> listeScores = chargerScores(kFichierScores);
@@ -92,5 +104,6 @@ int main () {
         }
     }
 
+    uninitAudio();
     return 0;
 }
