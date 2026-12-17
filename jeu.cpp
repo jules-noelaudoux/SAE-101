@@ -41,8 +41,9 @@ void initParams (parametres & params, const string & nomFichierConfig) {
     params.toucheBas      = cfg["toucheBas"];
     params.toucheGauche   = cfg["toucheGauche"];
     params.toucheDroite   = cfg["toucheDroite"];
-    params.symboleJoueur  = cfg["symboleJoueur"];
+    params.symboleJoueur1  = cfg["symboleJoueur1"];
     params.symboleDrapeau = cfg["symboleDrapeau"];
+    params.symboleJoueur2  = cfg["symboleJoueur2"];
 }
 
 void initmat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
@@ -79,7 +80,7 @@ void moveToken(matrice2D & mat, char deplacement, position & pos, unsigned short
         mat[pos.ordonnee][pos.abscisse] = params.symboleVide;
         pos.abscisse = nouvelleX;
         pos.ordonnee = nouvelleY;
-        mat[pos.ordonnee][pos.abscisse] = params.symboleJoueur;
+        mat[pos.ordonnee][pos.abscisse] = params.symboleJoueur1;
         ++nbCoup;
     }
 }

@@ -197,7 +197,7 @@ bool initJeuFichier (const string & nomFichier,
         return false;
     }
 
-    mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleJoueur;
+    mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleJoueur1;
     mat[posDrapeau.ordonnee][posDrapeau.abscisse] = params.symboleDrapeau;
     return true;
 }

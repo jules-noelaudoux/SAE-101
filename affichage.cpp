@@ -19,7 +19,7 @@ void showmatrice2D (const matrice2D & mat, const parametres & params) {
     for (const ligne & l : mat) {
         cout << '|';
         for (const char & c : l) {
-            if (c == params.symboleJoueur) {
+            if (c == params.symboleJoueur1) {
                 couleur(params.couleurJoueur);
                 cout << c;
                 couleur(KReset);

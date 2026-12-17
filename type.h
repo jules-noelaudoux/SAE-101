@@ -20,7 +20,8 @@ struct parametres {
     char toucheBas    = kToucheBasDefaut;    // ex: 's'
     char toucheGauche = kToucheGaucheDefaut; // ex: 'a'
     char toucheDroite = kToucheDroiteDefaut; // ex: 'e'
-    char symboleJoueur  = kSymboleJoueur1;
+    char symboleJoueur1  = kSymboleJoueur1;
+    char symboleJoueur2 = kSymboleJoueur2;
     char symboleDrapeau = kSymboleArrivee;
     char symboleMur     = kMur;
     char symboleVide    = kEmpty;
