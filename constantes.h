@@ -28,12 +28,17 @@ const unsigned KFCyan (46);
 
 const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
+const char kSymboleBrouillard = '?';
 const char kEmpty          = ' ';
 const char kMur            = '#';
 constexpr char MUR         = '#';
 constexpr char CHEMIN      = ' ';
 constexpr char ENTREE      = 'E';
 constexpr char SORTIE      = 'S';
+
+const unsigned kDureeCycleJourNuit  = 10;
+const unsigned kRayonVisibiliteJour = 3;
+const unsigned kRayonVisibiliteNuit = 1;
 
 const char kToucheHautDefaut   = 'z';
 const char kToucheBasDefaut    = 's';
@@ -45,12 +50,13 @@ const string kFichierScores = "scores.yaml";
 
 // Configuration par défaut
 const map<string, char> kConfigDefaut = {
-    {"toucheHaut",     kToucheHautDefaut},
-    {"toucheBas",      kToucheBasDefaut},
-    {"toucheGauche",   kToucheGaucheDefaut},
-    {"toucheDroite",   kToucheDroiteDefaut},
-    {"symboleJoueur",  kSymboleJoueur1},
-    {"symboleDrapeau", kSymboleArrivee}
+    {"toucheHaut",        kToucheHautDefaut},
+    {"toucheBas",         kToucheBasDefaut},
+    {"toucheGauche",      kToucheGaucheDefaut},
+    {"toucheDroite",      kToucheDroiteDefaut},
+    {"symboleJoueur",     kSymboleJoueur1},
+    {"symboleDrapeau",    kSymboleArrivee},
+    {"symboleBrouillard", kSymboleBrouillard}
 };
 
 #endif // CONSTANTES_H
