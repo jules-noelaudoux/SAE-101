@@ -3,9 +3,12 @@ nbColonnes: 11
 joueur:
   ordonnee: 1
   abscisse: 1
+joueur2:
+  ordonnee: 1
+  abscisse: 9
 drapeau:
   ordonnee: 5
-  abscisse: 9
+  abscisse: 5
 grille:
   ###########
   #   #     #

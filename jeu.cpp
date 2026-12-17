@@ -41,6 +41,10 @@ void initParams (parametres & params, const string & nomFichierConfig) {
     params.toucheBas      = cfg["toucheBas"];
     params.toucheGauche   = cfg["toucheGauche"];
     params.toucheDroite   = cfg["toucheDroite"];
+    params.toucheHautJ2     = cfg["toucheHautJ2"];
+    params.toucheBasJ2      = cfg["toucheBasJ2"];
+    params.toucheGaucheJ2   = cfg["toucheGaucheJ2"];
+    params.toucheDroiteJ2   = cfg["toucheDroiteJ2"];
     params.symboleJoueur1  = cfg["symboleJoueur1"];
     params.symboleDrapeau = cfg["symboleDrapeau"];
     params.symboleJoueur2  = cfg["symboleJoueur2"];
@@ -59,30 +63,39 @@ void initmat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
     mat[posDrapeau.ordonnee][posDrapeau.abscisse] = kSymboleArrivee;
 }
 
-void moveToken(matrice2D & mat, char deplacement, position & pos, unsigned short & nbCoup, const parametres & params) {
+bool moveToken(matrice2D & mat, char deplacement, position & pos, unsigned short & nbCoup, const parametres & params, unsigned numJoueur) {
+    const bool j1 = (numJoueur == 1);
+    const char haut = j1 ? params.toucheHaut : params.toucheHautJ2;
+    const char bas = j1 ? params.toucheBas : params.toucheBasJ2;
+    const char gauche = j1 ? params.toucheGauche : params.toucheGaucheJ2;
+    const char droite = j1 ? params.toucheDroite : params.toucheDroiteJ2;
+    const char symbole = j1 ? params.symboleJoueur1 : params.symboleJoueur2;
+    const char adverse = j1 ? params.symboleJoueur2 : params.symboleJoueur1;
     unsigned nouvelleX = pos.abscisse;
     unsigned nouvelleY = pos.ordonnee;
     char touche = tolower(deplacement);
     
-    if (touche == tolower(params.toucheGauche)) {
+    if (touche == tolower(gauche)) {
         if (pos.abscisse > 0) --nouvelleX;
-    } else if (touche == tolower(params.toucheHaut)) {
+    } else if (touche == tolower(haut)) {
         if (pos.ordonnee > 0) --nouvelleY;
-    } else if (touche == tolower(params.toucheDroite)) {
+    } else if (touche == tolower(droite)) {
         if (pos.abscisse < mat[0].size() - 1) ++nouvelleX;
-    } else if (touche == tolower(params.toucheBas)) {
+    } else if (touche == tolower(bas)) {
         if (pos.ordonnee < mat.size() - 1) ++nouvelleY;
     } else {
-        return;
+        return false;
     }
     
-    if ((nouvelleX != pos.abscisse || nouvelleY != pos.ordonnee) && mat[nouvelleY][nouvelleX] != params.symboleMur) {
+    if ((nouvelleX != pos.abscisse || nouvelleY != pos.ordonnee) && mat[nouvelleY][nouvelleX] != params.symboleMur && mat[nouvelleY][nouvelleX] != adverse) {
         mat[pos.ordonnee][pos.abscisse] = params.symboleVide;
         pos.abscisse = nouvelleX;
         pos.ordonnee = nouvelleY;
-        mat[pos.ordonnee][pos.abscisse] = params.symboleJoueur1;
+        mat[pos.ordonnee][pos.abscisse] = symbole;
         ++nbCoup;
+        return true;
     }
+    return false;
 }
 
 

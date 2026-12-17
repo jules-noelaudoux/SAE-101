@@ -23,6 +23,10 @@ void showmatrice2D (const matrice2D & mat, const parametres & params) {
                 couleur(params.couleurJoueur);
                 cout << c;
                 couleur(KReset);
+            } else if (c == params.symboleJoueur2) { 
+                couleur(params.couleurJoueur2);
+                cout << c;
+                couleur(KReset);
             } else if (c == params.symboleDrapeau) {
                 couleur(params.couleurDrapeau);
                 cout << c;

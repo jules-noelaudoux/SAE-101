@@ -35,11 +35,16 @@ constexpr char MUR         = '#';
 constexpr char CHEMIN      = ' ';
 constexpr char ENTREE      = 'E';
 constexpr char SORTIE      = 'S';
-
-const char kToucheHautDefaut   = 'z';
+// joueur1
+const char kToucheHautDefaut = 'z';
 const char kToucheBasDefaut    = 's';
 const char kToucheGaucheDefaut = 'a';
 const char kToucheDroiteDefaut = 'e';
+// joueur 2
+const char kToucheHautJ2Defaut   = 'i';
+const char kToucheBasJ2Defaut    = 'k';
+const char kToucheGaucheJ2Defaut = 'j';
+const char kToucheDroiteJ2Defaut = 'l';
 
 const string kFichierConfig = "config.yaml";
 const string kFichierScores = "scores.yaml";
@@ -53,6 +58,10 @@ const map<string, char> kConfigDefaut = {
     {"symboleJoueur1",  kSymboleJoueur1},
     {"symboleDrapeau", kSymboleArrivee},
     {"symboleJoueur2",  kSymboleJoueur2},
+    {"toucheHautJ2",     kToucheHautJ2Defaut},
+    {"toucheBasJ2",      kToucheBasJ2Defaut},
+    {"toucheGaucheJ2",   kToucheGaucheJ2Defaut},
+    {"toucheDroiteJ2",   kToucheDroiteJ2Defaut},
 };
 
 #endif // CONSTANTES_H

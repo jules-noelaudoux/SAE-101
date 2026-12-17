@@ -10,25 +10,37 @@
 
 using namespace std;
 
-void ppal (matrice2D & mat, position & joueur, position & drapeau,
+void ppal (matrice2D & mat, position & joueur, position & joueur2, position & drapeau,
            const parametres & params, const string & nomNiveau) {
-    unsigned short nbCoups (0);
+    unsigned short nbCoups1 (0);
+    unsigned short nbCoups2 (0);
+    unsigned tour (1); // joueur dont c'est le tour
+    unsigned gagnant (0); // 0 = personne pour l'instant
 
     clearScreen();
-    while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
+    while (gagnant == 0) {
         showmatrice2D(mat, params);
+        cout << "Au tour du joueur " << tour << endl;
         char deplacement = getch();
         if (deplacement == '\0') break;
 
-        moveToken(mat, deplacement, joueur, nbCoups, params);
-
+        position & pos = (tour == 1) ? joueur : joueur2;
+        unsigned short & nbCoups = (tour == 1) ? nbCoups1 : nbCoups2;
+        
+        // On change de tour seulement si le joueur a vraiment bougé
+        if (moveToken(mat, deplacement, pos, nbCoups, params, tour)) {
+            if (pos.abscisse == drapeau.abscisse && pos.ordonnee == drapeau.ordonnee)
+                gagnant = tour;
+            else
+                tour = (tour == 1) ? 2 : 1;
+        }  
         clearScreen();
     }
 
     showmatrice2D(mat, params);
-    if (joueur.abscisse == drapeau.abscisse && joueur.ordonnee == drapeau.ordonnee) {
-        cout << "Vous avez gagne en " << nbCoups << " coups." << endl;
-
+    if (gagnant != 0) {
+        unsigned short nbCoups = (gagnant == 1) ? nbCoups1 : nbCoups2;
+        cout << "Le joueur " << gagnant << " a gagne en " << nbCoups << " coups." << endl;
         string pseudo;
         cout << "Entrez votre pseudo (sans espace) : ";
         cin >> pseudo;
@@ -67,13 +79,14 @@ int main () {
 
             matrice2D grille;
             position joueur;
+            position joueur2;
             position drapeau;
             unsigned nbLignes = (taille / 2 > 1) ? static_cast<unsigned>(taille / 2 - 1) : 5;
             unsigned nbColonnes = static_cast<unsigned>(taille + 1);
-            genererLabyrinthe(grille, nbLignes, nbColonnes, joueur, drapeau);
+            genererLabyrinthe(grille, nbLignes, nbColonnes, joueur, joueur2, drapeau);
 
             string nomNiveau = "Aleatoire " + to_string(grille.size()) + "x" + to_string(grille[0].size());
-            ppal(grille, joueur, drapeau, params, nomNiveau);
+            ppal(grille, joueur, joueur2, drapeau, params, nomNiveau);
         } else if (choix == 2) {
             string nomFichier;
             cout << "Nom du fichier YAML (ex: niveau1.yaml) : ";
@@ -81,9 +94,10 @@ int main () {
 
             matrice2D grille;
             position joueur;
+            position joueur2;
             position drapeau;
-            if (initJeuFichier(nomFichier, grille, joueur, drapeau, params)) {
-                ppal(grille, joueur, drapeau, params, nomFichier);
+            if (initJeuFichier(nomFichier, grille, joueur, joueur2, drapeau, params)) {
+                ppal(grille, joueur, joueur2, drapeau, params, nomFichier);
             }
         } else if (choix == 3) {
             vector<score> listeScores = chargerScores(kFichierScores);

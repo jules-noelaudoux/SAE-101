@@ -20,12 +20,17 @@ struct parametres {
     char toucheBas    = kToucheBasDefaut;    // ex: 's'
     char toucheGauche = kToucheGaucheDefaut; // ex: 'a'
     char toucheDroite = kToucheDroiteDefaut; // ex: 'e'
+    char toucheHautJ2   = kToucheHautJ2Defaut;
+    char toucheBasJ2    = kToucheBasJ2Defaut;
+    char toucheGaucheJ2 = kToucheGaucheJ2Defaut;
+    char toucheDroiteJ2 = kToucheDroiteJ2Defaut;
     char symboleJoueur1  = kSymboleJoueur1;
     char symboleJoueur2 = kSymboleJoueur2;
     char symboleDrapeau = kSymboleArrivee;
     char symboleMur     = kMur;
     char symboleVide    = kEmpty;
     unsigned couleurJoueur  = KRouge;
+    unsigned couleurJoueur2  = KVert;
     unsigned couleurDrapeau = KBleu;
     unsigned couleurMur     = KMagenta;
 };
