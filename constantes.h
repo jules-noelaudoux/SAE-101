@@ -28,6 +28,7 @@ const unsigned KFCyan (46);
 
 const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
+const char kSymboleEnnemi =  'D';
 const char kEmpty          = ' ';
 const char kMur            = '#';
 constexpr char MUR         = '#';
@@ -50,7 +51,8 @@ const map<string, char> kConfigDefaut = {
     {"toucheGauche",   kToucheGaucheDefaut},
     {"toucheDroite",   kToucheDroiteDefaut},
     {"symboleJoueur",  kSymboleJoueur1},
-    {"symboleDrapeau", kSymboleArrivee}
+    {"symboleDrapeau", kSymboleArrivee},
+    {"symboleEnnemi",  kSymboleEnnemi}
 };
 
 #endif // CONSTANTES_H

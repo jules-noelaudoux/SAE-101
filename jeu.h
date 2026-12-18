@@ -32,5 +32,13 @@ void moveToken (matrice2D & mat, char deplacement, position & pos,
  * @brief Lit un caractère depuis l'entrée standard sans validation par Entrée et sans écho.
  */
 char getch ();
+/**
+ * @brief mouvementEnnemi
+ * @param mat
+ * @param ennemi
+ * @param joueur
+ * @param params
+ */
+void mouvementEnnemi(matrice2D & mat, position & ennemi, position & joueur, const parametres & params);
 
 #endif // JEU_H

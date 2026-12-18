@@ -11,7 +11,7 @@
 using namespace std;
 
 void ppal (matrice2D & mat, position & joueur, position & drapeau,
-           const parametres & params, const string & nomNiveau) {
+          const parametres & params, const string & nomNiveau, position & ennemi) {
     unsigned short nbCoups (0);
 
     clearScreen();
@@ -21,6 +21,7 @@ void ppal (matrice2D & mat, position & joueur, position & drapeau,
         if (deplacement == '\0') break;
 
         moveToken(mat, deplacement, joueur, nbCoups, params);
+        mouvementEnnemi( mat , ennemi , joueur, params);
 
         clearScreen();
     }
@@ -46,7 +47,7 @@ void ppal (matrice2D & mat, position & joueur, position & drapeau,
 int main () {
     parametres params;
     initParams(params, kFichierConfig);
-
+    srand (time(NULL));
     int choix = -1;
     while (choix != 0) {
         cout << "=== CAPTURE THE FLAG ===" << endl;
@@ -68,12 +69,13 @@ int main () {
             matrice2D grille;
             position joueur;
             position drapeau;
+            position ennemi;
             unsigned nbLignes = (taille / 2 > 1) ? static_cast<unsigned>(taille / 2 - 1) : 5;
             unsigned nbColonnes = static_cast<unsigned>(taille + 1);
-            genererLabyrinthe(grille, nbLignes, nbColonnes, joueur, drapeau);
+            genererLabyrinthe(grille, nbLignes, nbColonnes, joueur, drapeau,ennemi);
 
             string nomNiveau = "Aleatoire " + to_string(grille.size()) + "x" + to_string(grille[0].size());
-            ppal(grille, joueur, drapeau, params, nomNiveau);
+            ppal(grille, joueur, drapeau, params, nomNiveau, ennemi);
         } else if (choix == 2) {
             string nomFichier;
             cout << "Nom du fichier YAML (ex: niveau1.yaml) : ";
@@ -82,8 +84,10 @@ int main () {
             matrice2D grille;
             position joueur;
             position drapeau;
-            if (initJeuFichier(nomFichier, grille, joueur, drapeau, params)) {
-                ppal(grille, joueur, drapeau, params, nomFichier);
+            position ennemi;
+
+            if (initJeuFichier(nomFichier, grille, joueur, drapeau, params , ennemi)) {
+                ppal(grille, joueur, drapeau, params, nomFichier,ennemi);
             }
         } else if (choix == 3) {
             vector<score> listeScores = chargerScores(kFichierScores);

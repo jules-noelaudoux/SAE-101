@@ -13,16 +13,12 @@ bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonne
  * @brief Génère un labyrinthe aléatoire et place le joueur et le drapeau.
  */
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes,
-                       position& joueur, position& drapeau);
+                       position& joueur, position& drapeau , position & ennemi);
 
 /**
  * @brief Charge un niveau depuis un fichier YAML et valide sa cohérence.
  * @return true si le chargement et la validation ont réussi, false sinon.
  */
-bool initJeuFichier (const string & nomFichier,
-                     matrice2D & mat,
-                     position & posJoueur,
-                     position & posDrapeau,
-                     const parametres & params);
+bool initJeuFichier (const string & nomFichier,matrice2D & mat,position & posJoueur,position & posDrapeau,const parametres & params ,position & ennemi);
 
 #endif // LABYRINTHE_H

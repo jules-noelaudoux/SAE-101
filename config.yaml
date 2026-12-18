@@ -4,3 +4,4 @@ toucheGauche: a
 toucheDroite: e
 symboleJoueur: X
 symboleDrapeau: O
+symboleEnnemi: D

@@ -13,7 +13,7 @@ bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonne
 }
 
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes,
-                       position& joueur, position& drapeau) {
+                       position& joueur, position& drapeau, position&ennemi) {
     if (nbLignes < 5) nbLignes = 5;
     if (nbColonnes < 5) nbColonnes = 5;
     if (nbLignes % 2 == 0) ++nbLignes;
@@ -83,6 +83,9 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
     joueur.ordonnee = 0;
     labyrinthe[joueur.ordonnee][joueur.abscisse] = kSymboleJoueur1;
 
+    ennemi.abscisse=1;
+    ennemi.ordonnee=3;
+
     // Cherche un passage ouvert sur l'avant-dernière ligne pour percer la sortie
     drapeau = {0, 0};
     for (int col = static_cast<int>(nbColonnes) - 2; col >= 1; --col) {
@@ -99,6 +102,7 @@ bool initJeuFichier (const string & nomFichier,
                      matrice2D & mat,
                      position & posJoueur,
                      position & posDrapeau,
+                     position&ennemi,
                      const parametres & params) {
     ifstream ifs(nomFichier);
     if (!ifs.is_open()) {
@@ -111,6 +115,7 @@ bool initJeuFichier (const string & nomFichier,
     bool lectureJoueur = false;
     bool lectureDrapeau = false;
     bool grilleTrouvee = false;
+    bool lectureEnnemi=false;
 
     string ligneCourante;
     while (getline(ifs, ligneCourante)) {
@@ -138,10 +143,12 @@ bool initJeuFichier (const string & nomFichier,
             nbColonnes = static_cast<unsigned>(stoi(val));
         } else if (cle == "joueur") {
             lectureJoueur = true;
+            lectureEnnemi=false;
             lectureDrapeau = false;
         } else if (cle == "drapeau") {
             lectureJoueur = false;
             lectureDrapeau = true;
+            lectureEnnemi=false;
         } else if (cle == "ordonnee") {
             unsigned y = static_cast<unsigned>(stoi(val));
             if (lectureJoueur) posJoueur.ordonnee = y;
@@ -150,7 +157,11 @@ bool initJeuFichier (const string & nomFichier,
             unsigned x = static_cast<unsigned>(stoi(val));
             if (lectureJoueur) posJoueur.abscisse = x;
             else if (lectureDrapeau) posDrapeau.abscisse = x;
-        }
+        } else if(cle=="ennemi"){
+            lectureEnnemi=true;
+            lectureDrapeau=false;
+            lectureJoueur=false;
+            }
     }
 
     if (!grilleTrouvee || nbLignes == 0 || nbColonnes == 0) {
@@ -199,5 +210,6 @@ bool initJeuFichier (const string & nomFichier,
 
     mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleJoueur;
     mat[posDrapeau.ordonnee][posDrapeau.abscisse] = params.symboleDrapeau;
+    mat[ennemi.ordonnee][ennemi.abscisse] = params.symboleEnnemi;
     return true;
 }
