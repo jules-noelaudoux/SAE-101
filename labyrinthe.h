@@ -19,6 +19,6 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
  * @brief Charge un niveau depuis un fichier YAML et valide sa cohérence.
  * @return true si le chargement et la validation ont réussi, false sinon.
  */
-bool initJeuFichier (const string & nomFichier,matrice2D & mat,position & posJoueur,position & posDrapeau,const parametres & params ,position & ennemi);
+bool initJeuFichier (const string & nomFichier,matrice2D & mat,position & posJoueur,position & posDrapeau,const parametres  & params , position & ennemi);
 
 #endif // LABYRINTHE_H

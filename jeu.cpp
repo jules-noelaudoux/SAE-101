@@ -55,7 +55,6 @@ void initmat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
     posDrapeau.abscisse = 0;
     posDrapeau.ordonnee = nbLigne - 1;
 
-    posEnnemi.abscisse=0
     mat.resize(nbLigne, ligne(nbColumn, kEmpty));
     mat[positionJoueur.ordonnee][positionJoueur.abscisse] = kSymboleJoueur1;
     mat[posDrapeau.ordonnee][posDrapeau.abscisse] = kSymboleArrivee;

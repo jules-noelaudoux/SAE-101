@@ -85,6 +85,7 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
 
     ennemi.abscisse=1;
     ennemi.ordonnee=3;
+    labyrinthe[ennemi.ordonnee][ennemi.abscisse] = kSymboleEnnemi;
 
     // Cherche un passage ouvert sur l'avant-dernière ligne pour percer la sortie
     drapeau = {0, 0};
@@ -102,8 +103,8 @@ bool initJeuFichier (const string & nomFichier,
                      matrice2D & mat,
                      position & posJoueur,
                      position & posDrapeau,
-                     position&ennemi,
-                     const parametres & params) {
+                     const parametres & params,
+                    position & ennemi) {
     ifstream ifs(nomFichier);
     if (!ifs.is_open()) {
         cerr << "Erreur : impossible d'ouvrir le fichier " << nomFichier << endl;
@@ -149,19 +150,21 @@ bool initJeuFichier (const string & nomFichier,
             lectureJoueur = false;
             lectureDrapeau = true;
             lectureEnnemi=false;
-        } else if (cle == "ordonnee") {
-            unsigned y = static_cast<unsigned>(stoi(val));
-            if (lectureJoueur) posJoueur.ordonnee = y;
-            else if (lectureDrapeau) posDrapeau.ordonnee = y;
-        } else if (cle == "abscisse") {
-            unsigned x = static_cast<unsigned>(stoi(val));
-            if (lectureJoueur) posJoueur.abscisse = x;
-            else if (lectureDrapeau) posDrapeau.abscisse = x;
         } else if(cle=="ennemi"){
             lectureEnnemi=true;
             lectureDrapeau=false;
             lectureJoueur=false;
-            }
+        }else if (cle == "ordonnee") {
+            unsigned y = static_cast<unsigned>(stoi(val));
+            if (lectureJoueur) posJoueur.ordonnee = y;
+            else if (lectureDrapeau) posDrapeau.ordonnee = y;
+            else if (lectureEnnemi)ennemi.ordonnee=y;
+        } else if (cle == "abscisse") {
+            unsigned x = static_cast<unsigned>(stoi(val));
+            if (lectureJoueur) posJoueur.abscisse = x;
+            else if (lectureDrapeau) posDrapeau.abscisse = x;
+            else if (lectureEnnemi)ennemi.abscisse = x;
+        }
     }
 
     if (!grilleTrouvee || nbLignes == 0 || nbColonnes == 0) {
