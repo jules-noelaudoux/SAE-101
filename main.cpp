@@ -21,7 +21,7 @@ void ppal (matrice2D & mat, position & joueur, position & drapeau,
         if (deplacement == '\0') break;
 
         moveToken(mat, deplacement, joueur, nbCoups, params);
-        mouvementEnnemi( mat , ennemi , joueur, params);
+        mouvementEnnemi( mat , ennemi , params);
 
         clearScreen();
     }

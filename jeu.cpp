@@ -48,7 +48,7 @@ void initParams (parametres & params, const string & nomFichierConfig) {
 }
 
 void initmat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
-             position & positionJoueur, position & posDrapeau , position & posEnnemi) {
+             position & positionJoueur, position & posDrapeau ) {
     positionJoueur.abscisse = nbColumn - 1;
     positionJoueur.ordonnee = 0;
 
@@ -86,43 +86,39 @@ void moveToken(matrice2D & mat, char deplacement, position & pos, unsigned short
     }
 }
 
-void mouvementEnnemi(matrice2D & mat, position & ennemi, position & joueur, const parametres & params){
+void mouvementEnnemi(matrice2D & mat, position & ennemi, const parametres & params){
 
     unsigned nouvelleX_Ennemi=ennemi.abscisse;
     unsigned nouvelleY_Ennemi=ennemi.ordonnee;
-    while(ennemi.abscisse !=joueur.abscisse && ennemi.ordonnee != joueur.ordonnee){
-        unsigned int deplacement=rand()%4+1;
-        if(deplacement == 1){
-            if(mat[ennemi.ordonnee][ennemi.abscisse-1] == params.symboleVide){
-                nouvelleX_Ennemi-=1;// si le deplacement vaut 1 alors si il n y a pas de mur alors  l ennemi avance
-            }
-        }
-        if(deplacement == 2){
-            if(mat[ennemi.ordonnee][ennemi.abscisse+1]  == params.symboleVide){
-                nouvelleX_Ennemi+=1;
-            }
-        }
-        if(deplacement == 3){
-            if(mat[ennemi.ordonnee-1][ennemi.abscisse] == params.symboleVide){
-                nouvelleY_Ennemi-=1;
-            }
-        }
-        if(deplacement==4){
-            if(mat[ennemi.ordonnee+1][ennemi.abscisse] == params.symboleVide){
-                nouvelleY_Ennemi+=1;
-            }
-        }
-        //if(nouvelleX_Ennemi !=ennemi.abscisse
-        if ((nouvelleX_Ennemi != ennemi.abscisse || nouvelleY_Ennemi != ennemi.ordonnee) && mat[nouvelleY_Ennemi][nouvelleX_Ennemi] != params.symboleMur) {
-            mat[ennemi.ordonnee][ennemi.abscisse] = params.symboleVide;
-            ennemi.abscisse = nouvelleX_Ennemi;
-            ennemi.ordonnee = nouvelleY_Ennemi;
-            mat[ennemi.ordonnee][ennemi.abscisse] = params.symboleEnnemi;
-
+    unsigned int deplacement=rand()%4+1;
+    if(deplacement == 1){
+        if(mat[ennemi.ordonnee][ennemi.abscisse-1] == params.symboleVide){
+            nouvelleX_Ennemi-=1;// si le deplacement vaut 1 alors si il n y a pas de mur alors  l ennemi avance
         }
     }
+    if(deplacement == 2){
+        if(mat[ennemi.ordonnee][ennemi.abscisse+1]  == params.symboleVide){
+            nouvelleX_Ennemi+=1;
+        }
+    }
+    if(deplacement == 3){
+        if(mat[ennemi.ordonnee-1][ennemi.abscisse] == params.symboleVide){
+            nouvelleY_Ennemi-=1;
+        }
+    }
+    if(deplacement==4){
+        if(mat[ennemi.ordonnee+1][ennemi.abscisse] == params.symboleVide){
+            nouvelleY_Ennemi+=1;
+        }
+    }
+        //if(nouvelleX_Ennemi !=ennemi.abscisse
+    if ((nouvelleX_Ennemi != ennemi.abscisse || nouvelleY_Ennemi != ennemi.ordonnee) && mat[nouvelleY_Ennemi][nouvelleX_Ennemi] != params.symboleMur) {
+        mat[ennemi.ordonnee][ennemi.abscisse] = params.symboleVide;
+        ennemi.abscisse = nouvelleX_Ennemi;
+        ennemi.ordonnee = nouvelleY_Ennemi;
+        mat[ennemi.ordonnee][ennemi.abscisse] = params.symboleEnnemi;
+    }
 }
-
 
 
 

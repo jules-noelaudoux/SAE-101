@@ -39,6 +39,6 @@ char getch ();
  * @param joueur
  * @param params
  */
-void mouvementEnnemi(matrice2D & mat, position & ennemi, position & joueur, const parametres & params);
+void mouvementEnnemi(matrice2D & mat, position & ennemi, const parametres & params);
 
 #endif // JEU_H
